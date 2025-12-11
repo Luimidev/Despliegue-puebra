@@ -1,0 +1,53 @@
+/* Contenedor */
+.container {
+  max-width: 1100px;
+}
+
+/* Hover más suave para filas */
+.table-hover tbody tr:hover {
+  background-color: #f0f8ff; /* un azul muy suave */
+  transition: background-color 0.3s;
+}
+
+/* Select moderno */
+.form-select {
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-select:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+  outline: none;
+}
+
+/* Botón guardar estilizado */
+.btn-primary {
+  background-color: #4caf50;
+  border-color: #4caf50;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #45a049;
+  border-color: #45a049;
+  transform: translateY(-2px);
+}
+
+/* Mejorar cabecera de la tabla */
+.table-dark {
+  background-color: #343a40 !important;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Bordes redondeados para la tabla */
+.table-responsive {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}

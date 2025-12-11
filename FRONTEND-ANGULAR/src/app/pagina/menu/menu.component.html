@@ -1,0 +1,130 @@
+<div *ngIf="!loading; else cargando">
+  <!-- Menús del Día -->
+  <div class="container mt-5">
+    <h2 class="text-center fw-bold text-primary mb-2">Menús del Día</h2>
+    <p class="text-center text-muted mb-5">Desayunos y almuerzos de lunes a sábado</p>
+    <div class="row g-4">
+      <div class="col-md-4" *ngFor="let producto of menu">
+        <div class="card shadow-sm border-0 h-100">
+          <img [src]="producto.imgURL || 'assets/no-image.jpg'" class="card-img-top" alt="Imagen menú">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title fw-bold text-primary">{{ producto.platoFondo }}</h5>
+            <p class="text-muted mb-1"><strong>Sopa:</strong> {{ producto.entrada }}</p>
+            <p class="text-muted">{{ producto.descripcion }}</p>
+            <p class="text-danger fw-bold mt-3">S/. {{ producto.precio.toFixed(2) }}</p>
+            <button class="btn btn-outline-primary mt-auto" (click)="agregarAlCarrito(producto)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Platos a la Carta -->
+  <hr class="my-5">
+  <div class="container mt-5">
+    <h2 class="text-center fw-bold text-primary mb-2">Platos a la Carta</h2>
+    <p class="text-center text-muted mb-5">Almuerzos especiales</p>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-3 col-sm-6" *ngFor="let producto of platosCarta">
+        <div class="card shadow-sm border-0 text-center h-100">
+          <img [src]="producto.imgURL || 'assets/no-image.jpg'" class="card-img-top" alt="Imagen plato">
+          <div class="card-body d-flex flex-column">
+            <h5 class="fw-semibold mb-2">{{ producto.platoFondo }}</h5>
+            <p class="text-muted mb-3">{{ producto.descripcion }}</p>
+            <p class="text-danger fw-bold">S/. {{ producto.precio.toFixed(2) }}</p>
+            <button class="btn btn-outline-danger mt-auto" (click)="agregarAlCarrito(producto)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bebidas -->
+  <hr class="my-5">
+  <div class="container mt-5 mb-5">
+    <h2 class="text-center fw-bold text-primary mb-2">Bebidas</h2>
+    <p class="text-center text-muted mb-5">Refrescos naturales y gaseosas</p>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-3 col-sm-6" *ngFor="let producto of bebidas">
+        <div class="card shadow-sm border-0 text-center h-100">
+          <img [src]="producto.imgURL || 'assets/no-image.jpg'" class="card-img-top" alt="Imagen bebida">
+          <div class="card-body d-flex flex-column">
+            <h5 class="fw-semibold mb-2">{{ producto.nombre }}</h5>
+            <p class="text-muted mb-3">{{ producto.descripcion }}</p>
+            <p class="text-danger fw-bold">S/. {{ producto.precio.toFixed(2) }}</p>
+            <button class="btn btn-outline-danger mt-auto" (click)="agregarAlCarrito(producto)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #cargando>
+  <div class="text-center mt-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p>Cargando productos...</p>
+  </div>
+</ng-template>
+
+<!-- Carrito Lateral -->
+<div class="carrito-lateral" [class.collapsed]="carritoCollapsed">
+  <h4 class="text-center text-primary">Carrito de Compras</h4>
+  <hr>
+  <div *ngIf="carrito.length === 0" class="text-center text-muted">
+    <p>Tu carrito está vacío</p>
+  </div>
+
+  <div *ngFor="let item of carrito" class="mb-2">
+    <p class="mb-1">
+      {{ getNombreProducto(item.productoId) }}
+      <span class="text-danger fw-bold">S/. {{ getProducto(item.productoId)?.precio || 0 }}</span>
+    </p>
+    <div class="d-flex align-items-center mb-1">
+      <input type="number" min="1" class="form-control form-control-sm me-2" [(ngModel)]="item.cantidad"
+        (change)="cambiarCantidad(getProducto(item.productoId)!, item.cantidad)">
+      <button class="btn btn-sm btn-outline-danger"
+        (click)="quitarDelCarrito(getProducto(item.productoId)!)">Eliminar</button>
+    </div>
+    <p class="text-end mb-0">Subtotal: S/. {{ (getProducto(item.productoId)?.precio || 0) * item.cantidad }}</p>
+    <hr>
+  </div>
+
+  <h5>Total: S/. {{ total.toFixed(2) }}</h5>
+
+<h5>Método de Pago</h5>
+<div class="d-flex gap-3 justify-content-center mb-4">
+  <div class="pago-tarjeta text-center border rounded shadow-sm cursor-pointer"
+    [class.active]="medioPago === 'Tarjeta'" (click)="medioPago = 'Tarjeta'">
+    <div>Tarjeta</div>
+    <img src="https://logos-world.net/wp-content/uploads/2020/05/Visa-Logo.png" alt="Visa" class="pago-logo" />
+  </div>
+
+  <div class="pago-tarjeta text-center border rounded shadow-sm cursor-pointer"
+    [class.active]="medioPago === 'Yape'" (click)="medioPago = 'Yape'">
+    <div>Yape</div>
+    <img src="https://logosenvector.com/logo/img/yape-37283.png" alt="Yape" class="pago-logo" />
+  </div>
+
+  <div class="pago-tarjeta text-center border rounded shadow-sm cursor-pointer"
+    [class.active]="medioPago === 'Plin'" (click)="medioPago = 'Plin'">
+    <div>Plin</div>
+    <img src="https://www.bbva.pe/content/dam/public-web/peru/images/promo-sliders/promo-plin.png" alt="Plin"
+      class="pago-logo" />
+  </div>
+</div>
+
+
+  <button class="btn btn-primary w-100" (click)="confirmarCompra()">Comprar</button>
+
+  <div *ngIf="qrData" class="text-center mt-3">
+    <h6>QR de tu compra:</h6>
+    <img [src]="qrData" alt="QR Code" class="img-fluid">
+  </div>
+</div>
+
+<button class="carrito-toggle-btn" (click)="toggleCarrito()" aria-label="Abrir carrito">
+  <i class="bi bi-cart3"></i> <!-- ícono de Bootstrap Icons -->
+</button>

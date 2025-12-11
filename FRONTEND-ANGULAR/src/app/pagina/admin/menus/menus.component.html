@@ -1,0 +1,171 @@
+<div class="container mt-4">
+    <h2>Gestión de Productos</h2>
+    <button class="btn btn-success mb-3" (click)="abrirModalAgregar()">Agregar Producto</button>
+
+    <!-- Menús -->
+    <h4>Menús</h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Entrada</th>
+                <th>Plato de Fondo</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let prod of productos">
+                <tr *ngIf="prod.categoria==='Menu'">
+                    <td>{{prod.id}}</td>
+                    <td>{{prod.entrada}}</td>
+                    <td>{{prod.platoFondo}}</td>
+                    <td>{{prod.precio | currency:'USD'}}</td>
+                    <td>{{prod.cantidad}}</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm me-1" (click)="abrirModalEditar(prod)">Editar</button>
+                        <button class="btn btn-danger btn-sm" (click)="eliminarProducto(prod.id!)">Eliminar</button>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+
+    <!-- Platos a la carta -->
+    <h4>Platos a la Carta</h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Plato de Fondo</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let prod of productos">
+                <tr *ngIf="prod.categoria==='Plato_a_la_Carta'">
+                    <td>{{prod.id}}</td>
+                    <td>{{prod.platoFondo}}</td>
+                    <td>{{prod.precio | currency:'USD'}}</td>
+                    <td>{{prod.cantidad}}</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm me-1" (click)="abrirModalEditar(prod)">Editar</button>
+                        <button class="btn btn-danger btn-sm" (click)="eliminarProducto(prod.id!)">Eliminar</button>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+
+    <!-- Bebidas -->
+    <h4>Bebidas</h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let prod of productos">
+                <tr *ngIf="prod.categoria==='Bebida'">
+                    <td>{{prod.id}}</td>
+                    <td>{{prod.nombre}}</td>
+                    <td>{{prod.precio | currency:'USD'}}</td>
+                    <td>{{prod.cantidad}}</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm me-1" (click)="abrirModalEditar(prod)">Editar</button>
+                        <button class="btn btn-danger btn-sm" (click)="eliminarProducto(prod.id!)">Eliminar</button>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal Agregar/Editar -->
+<div class="modal fade" id="productoModal" tabindex="-1" aria-labelledby="productoModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productoModalLabel">{{ modoEdicion ? 'Editar' : 'Agregar' }} Producto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-2">
+                        <label>Categoria</label>
+                        <select class="form-select" [(ngModel)]="productoSeleccionado.categoria" name="categoria">
+                            <option value="Menu">Menú</option>
+                            <option value="Plato_a_la_Carta">Plato a la Carta</option>
+                            <option value="Bebida">Bebida</option>
+                        </select>
+                    </div>
+
+                    <!-- Campos dinámicos según categoría -->
+                    <div *ngIf="productoSeleccionado.categoria==='Menu'">
+                        <div class="mb-2">
+                            <label>Entrada</label>
+                            <input class="form-control" [(ngModel)]="productoSeleccionado.entrada" name="entrada">
+                        </div>
+                        <div class="mb-2">
+                            <label>Plato de Fondo</label>
+                            <input class="form-control" [(ngModel)]="productoSeleccionado.platoFondo"
+                                name="platoFondoMenu">
+                        </div>
+                    </div>
+
+                    <div *ngIf="productoSeleccionado.categoria==='Plato_a_la_Carta'">
+                        <div class="mb-2">
+                            <label>Plato de Fondo</label>
+                            <input class="form-control" [(ngModel)]="productoSeleccionado.platoFondo"
+                                name="platoFondoCarta">
+                        </div>
+                    </div>
+
+                    <div *ngIf="productoSeleccionado.categoria==='Bebida'">
+                        <div class="mb-2">
+                            <label>Nombre Bebida</label>
+                            <input class="form-control" [(ngModel)]="productoSeleccionado.nombre" name="nombreBebida">
+                        </div>
+                    </div>
+
+                    <!-- Campos comunes -->
+                    <div class="mb-2">
+                        <label>Precio</label>
+                        <input type="number" class="form-control" [(ngModel)]="productoSeleccionado.precio"
+                            name="precio">
+                    </div>
+                    <div class="mb-2">
+                        <label>Cantidad</label>
+                        <input type="number" class="form-control" [(ngModel)]="productoSeleccionado.cantidad"
+                            name="cantidad">
+                    </div>
+                    <div class="mb-2">
+                        <label>Descripción</label>
+                        <textarea class="form-control" [(ngModel)]="productoSeleccionado.descripcion"
+                            name="descripcion"></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <label>URL de Imagen</label>
+                        <input type="text" class="form-control" [(ngModel)]="productoSeleccionado.imgURL"
+                            name="imgURL" placeholder="https://...">
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" (click)="guardarProducto()">
+                    {{ modoEdicion ? 'Guardar' : 'Agregar' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

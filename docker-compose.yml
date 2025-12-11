@@ -1,0 +1,24 @@
+services:
+  backend_despl:
+    image: backend-img-despl
+    build:
+      context: ./BACKEND-SPRING
+    container_name: backend-spring-despl
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/BD_INTEGRADOR
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: pgAdmin
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend_despl:
+    image: frontend-img-despl
+    build:
+      context: ./FRONTEND-ANGULAR
+    container_name: frontend-angular-despl
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend_despl

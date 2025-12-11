@@ -1,0 +1,16 @@
+h2 {
+  color: #0d6efd;
+}
+
+.table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+button.btn {
+  transition: all 0.2s ease;
+}
+
+button.btn:hover {
+  transform: scale(1.05);
+}

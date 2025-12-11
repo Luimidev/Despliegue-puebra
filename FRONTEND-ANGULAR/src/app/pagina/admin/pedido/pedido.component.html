@@ -1,0 +1,75 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Pedidos</h2>
+
+  <div class="mb-3 d-flex align-items-center gap-2">
+    <label for="rolSelect" class="me-2">Rol:</label>
+    <select id="rolSelect" [(ngModel)]="rol" class="form-select w-auto">
+      <option value="ADMIN">ADMIN</option>
+      <option value="MOZO">MOZO</option>
+      <option value="COCINA">COCINA</option>
+    </select>
+    <button class="btn btn-primary" (click)="cargarPedidos()">Actualizar Lista</button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>ID Pedido</th>
+          <th>Usuario</th>
+          <th>Fecha</th>
+          <th>Total</th>
+          <th>Estado</th>
+          <th>Productos</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pedido of pedidos">
+          <td>{{ pedido.idPedido }}</td>
+          <td>{{ pedido.boleta.nombreUsuario }}{{ pedido.boleta.apellidoUsuario ? ' ' + pedido.boleta.apellidoUsuario : '' }}</td>
+          <td>{{ pedido.fecha }}</td>
+          <td>{{ pedido.total | currency:'PEN' }}</td>
+          <td>
+            <span class="badge" 
+                  [ngClass]="{
+                    'bg-success': pedido.estado === 'PAGADO',
+                    'bg-warning text-dark': pedido.estado === 'EN_PREPARACION',
+                    'bg-info text-dark': pedido.estado === 'POR_RECOGER',
+                    'bg-secondary': pedido.estado === 'ENTREGADO'
+                  }">
+              {{ pedido.estado }}
+            </span>
+          </td>
+          <td>
+            <ul class="list-unstyled mb-0">
+              <li *ngFor="let det of pedido.detalles">
+                {{ det.nombreProducto }} x{{ det.cantidad }} ({{ det.subtotal | currency:'PEN' }})
+              </li>
+            </ul>
+          </td>
+          <td>
+            <button *ngIf="pedido.estado === 'PAGADO' && rol === 'COCINA'" 
+                    class="btn btn-sm btn-primary mb-1"
+                    (click)="cambiarEstado(pedido.idPedido, 'EN_PREPARACION')">
+              Preparar
+            </button>
+            <button *ngIf="pedido.estado === 'EN_PREPARACION' && rol === 'COCINA'" 
+                    class="btn btn-sm btn-warning mb-1"
+                    (click)="cambiarEstado(pedido.idPedido, 'POR_RECOGER')">
+              Listo para recoger
+            </button>
+            <button *ngIf="pedido.estado === 'POR_RECOGER' && rol === 'MOZO'" 
+                    class="btn btn-sm btn-success mb-1"
+                    (click)="cambiarEstado(pedido.idPedido, 'ENTREGADO')">
+              Entregar
+            </button>
+            <button *ngIf="rol === 'ADMIN'" class="btn btn-sm btn-secondary mb-1">
+              Cambiar Estado (Admin)
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

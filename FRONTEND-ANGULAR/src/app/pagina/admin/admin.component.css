@@ -1,0 +1,33 @@
+/* Layout general */
+#wrapper {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+#sidebar-wrapper {
+  min-width: 230px;
+  max-width: 230px;
+  transition: all 0.3s ease;
+}
+
+#sidebar-wrapper .list-group-item:hover,
+#sidebar-wrapper .list-group-item.active {
+  background-color: #0d6efd !important;
+  color: white !important;
+}
+
+/* Responsive toggle */
+#page-content-wrapper {
+  flex: 1;
+}
+
+@media (max-width: 992px) {
+  #sidebar-wrapper {
+    margin-left: -230px;
+  }
+  #sidebar-wrapper.active {
+    margin-left: 0;
+  }
+}

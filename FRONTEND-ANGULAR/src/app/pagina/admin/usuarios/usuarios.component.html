@@ -1,0 +1,38 @@
+<div class="container my-5">
+  <h3 class="text-center mb-4">Usuarios</h3>
+
+  <div class="table-responsive shadow rounded">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Email</th>
+          <th>Rol</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of usuarios">
+          <td>{{ user.nombre }}</td>
+          <td>{{ user.apellido }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <select [(ngModel)]="user.role" class="form-select form-select-sm rounded-pill">
+              <option value="ADMIN">ADMIN</option>
+              <option value="CLIENTE">CLIENTE</option>
+              <option value="MOZO">MOZO</option>
+            </select>
+          </td>
+          <td>
+            <button 
+              class="btn btn-primary btn-sm rounded-pill"
+              (click)="cambiarRol(user)">
+              Guardar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<div *ngIf="user$ | async as user; else cargando">
+  <img [src]="user.avatar || 'https://cdn-icons-png.flaticon.com/512/8188/8188359.png'" alt="Avatar" class="avatar">
+  <h2>Perfil de Usuario</h2>
+  <p><strong>Id:</strong> {{ user.id }}</p>
+  <p><strong>Nombre:</strong> {{ user.nombre }}</p>
+  <p><strong>Apellido:</strong> {{ user.apellido }}</p>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+</div>
+
+<ng-template #cargando>
+  <p>Cargando...</p>
+</ng-template>

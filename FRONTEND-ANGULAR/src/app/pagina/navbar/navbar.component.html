@@ -1,0 +1,80 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+  <div class="container">
+    <!-- LOGO -->
+    <a class="navbar-brand fw-bold text-danger d-flex align-items-center" routerLink="/">
+      <i class="bi bi-egg-fried fs-3 me-2 text-primary"></i> UTP 
+      <span class="text-dark ms-1">Comedores</span>
+    </a>
+
+    <!-- TOGGLER -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- LINKS -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-semibold">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/menu" routerLinkActive="active">Menú</a>
+        </li>
+
+        <!-- Mostrar MIS PEDIDOS solo si está logueado -->
+        <li class="nav-item" *ngIf="isLoggedIn">
+          <a class="nav-link" routerLink="/mis-pedidos" routerLinkActive="active">Mis pedidos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contacto" routerLinkActive="active">Contacto</a>
+        </li>
+
+      </ul>
+
+      <!-- BOTÓN DE SESIÓN / PERFIL -->
+      <div class="ms-lg-3 mt-3 mt-lg-0">
+
+        <!-- Si NO está logueado -->
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/login" class="btn btn-primary px-4">
+            <i class="bi bi-person-circle me-1"></i> Iniciar Sesión
+          </a>
+        </ng-container>
+
+        <!-- Si está logueado -->
+        <ng-container *ngIf="isLoggedIn">
+          <div class="dropdown">
+            <button
+              class="btn btn-success dropdown-toggle"
+              type="button"
+              id="dropdownMenuButton"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-person-circle me-1"></i> {{ user?.nombre }} {{ user?.apellido }}
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+
+              <!-- Solo mostrar menú si hay sesión -->
+<li *ngIf="isLoggedIn"><a class="dropdown-item" routerLink="/mis-pedidos">Mis pedidos</a></li>
+<li *ngIf="isLoggedIn"><a class="dropdown-item" routerLink="/perfil">Perfil</a></li>
+<li *ngIf="isLoggedIn"><hr class="dropdown-divider"></li>
+<li *ngIf="isLoggedIn"><button class="dropdown-item" (click)="logout()">Cerrar sesión</button></li>
+
+
+            </ul>
+          </div>
+        </ng-container>
+
+      </div>
+    </div>
+  </div>
+</nav>

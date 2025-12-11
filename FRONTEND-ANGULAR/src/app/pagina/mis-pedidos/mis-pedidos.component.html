@@ -1,0 +1,107 @@
+<div class="container mt-4">
+  <h2>Mis Pedidos</h2>
+
+  <div *ngIf="cargando">Cargando pedidos...</div>
+
+  <table class="table table-striped" *ngIf="pedidos$ | async as pedidos">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Precio</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let pedido of pedidos">
+        <td>
+          <ul>
+            <li *ngFor="let det of pedido.detalles">{{ det.nombreProducto }}</li>
+          </ul>
+        </td>
+        <td>{{ pedido.total | currency:'PEN':'symbol':'1.2-2' }}</td>
+
+        <td>
+          <span class="badge" [ngClass]="{'bg-success': pedido.estado === 'PAGADO', 'bg-warning': pedido.estado !== 'PAGADO'}">
+            {{ pedido.estado }}
+          </span>
+        </td>
+        <td>
+          <button class="btn btn-primary btn-sm" (click)="abrirBoleta(pedido.boleta)">Ver Boleta</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+ <!-- Modal Boleta -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show d-block': boletaSeleccionada}" *ngIf="boletaSeleccionada">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content p-3" style="font-family: monospace; font-size: 0.85rem; max-width: 320px; margin: auto;">
+
+      <div class="text-center mb-2">
+        <strong>COMEDOR UNIVERSITARIO DEMO</strong><br>
+        <strong>RUC: 20512345678</strong><br>
+        Av. ayabaca123 - Ica<br>
+        Teléfono: 01 234 5678<br>
+        Facebook: fb.com/comedorunivUTP<br>
+        Instagram: @comedorunivUTP
+      </div>
+
+      <hr>
+
+      <div class="text-center fw-bold mb-2">
+        BOLETA DE VENTA ELECTRÓNICA<br>
+        {{ boletaSeleccionada.numeroBoleta }}<br>
+        Fecha: {{ boletaSeleccionada.fecha | date:'dd/MM/yyyy' }}
+      </div>
+
+      <div class="mb-2">
+        <strong>Cliente:</strong> {{ boletaSeleccionada.nombreUsuario }}<br>
+        <!-- DNI no disponible en el JSON, puedes agregar si lo tienes -->
+      </div>
+
+      <table class="table table-borderless" style="font-size: 0.8rem; width: 100%;">
+        <thead>
+          <tr>
+            <th>Cant</th>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of boletaSeleccionada.detalles">
+            <td>{{ item.cantidad }}</td>
+            <td>{{ item.nombreProducto }}</td> <!-- Ahora sí se ve el nombre del producto -->
+            <td>{{ item.subtotal / item.cantidad | currency:'PEN':'symbol':'1.2-2' }}</td>
+            <td>{{ item.subtotal | currency:'PEN':'symbol':'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="text-end fw-bold" style="font-size: 0.9rem;">
+        TOTAL: {{ boletaSeleccionada.total | currency:'PEN':'symbol':'1.2-2' }}
+      </div>
+
+      <div class="mb-2">
+        <strong>Forma de pago:</strong> {{ boletaSeleccionada.medioPago }}<br>
+        <strong>Estado:</strong> {{ boletaSeleccionada.estado || 'PAGADO' }}
+      </div>
+
+      <div class="text-center my-3">
+        <img [src]="'https://api.qrserver.com/v1/create-qr-code/?data=' + encode(boletaSeleccionada.qrData) + '&size=100x100'" alt="QR Code" />
+      </div>
+
+      <div class="text-center" style="font-size: 0.7rem;">
+        Representación impresa de la boleta de venta electrónica.<br>
+        Puede consultar en: www.mifact.net<br>
+        Autorizado mediante Resolución 034-005-0007241
+      </div>
+
+      <div class="modal-footer p-0 mt-3">
+        <button class="btn btn-secondary btn-sm w-100" (click)="cerrarBoleta()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

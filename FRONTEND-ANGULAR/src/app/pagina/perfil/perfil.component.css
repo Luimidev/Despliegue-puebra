@@ -1,0 +1,99 @@
+/* Contenedor principal tipo card premium */
+div {
+  max-width: 480px;
+  margin: 60px auto;
+  padding: 35px 45px;
+  background-color: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+div:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Título con estilo moderno */
+h2 {
+  text-align: center;
+  font-size: 2.1rem;
+  margin-bottom: 30px;
+  color: #222;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #4caf50;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* Lista de información con tarjeta individual para cada dato */
+p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background-color: #f5f7fa;
+  color: #555;
+  font-size: 1rem;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s ease;
+}
+
+p:hover {
+  background-color: #e0f2f1; /* Resalta al pasar el cursor */
+  color: #222;
+}
+
+/* Etiquetas en negrita y color de acento */
+p strong {
+  font-weight: 600;
+  color: #4caf50;
+}
+
+/* Mensaje de carga */
+p.cargando {
+  text-align: center;
+  font-style: italic;
+  color: #999;
+}
+
+/* Separador opcional entre datos */
+p:not(:last-child) {
+  margin-bottom: 15px;
+}
+
+/* Responsivo */
+@media (max-width: 500px) {
+  div {
+    margin: 25px;
+    padding: 25px;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  p {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.95rem;
+  }
+
+  p strong {
+    margin-bottom: 5px;
+  }
+}
+
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  display: block;
+  margin: 0 auto 20px auto;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4caf50;
+}

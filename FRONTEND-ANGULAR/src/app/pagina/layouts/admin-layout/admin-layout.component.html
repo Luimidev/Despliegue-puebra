@@ -1,0 +1,78 @@
+<div class="d-flex" id="admin-layout" style="min-height: 100vh; font-family: 'Segoe UI', sans-serif;">
+
+  <!-- Sidebar -->
+  <nav id="sidebar" class="sidebar bg-gradient-primary text-white p-3 flex-shrink-0">
+    <div class="d-flex flex-column h-100">
+      <h3 class="text-center mb-4">Admin Panel</h3>
+      <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white rounded d-flex align-items-center" routerLink="pedido" routerLinkActive="active">
+            <i class="bi bi-cart-fill me-2"></i> Pedidos
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white rounded d-flex align-items-center" routerLink="menus" routerLinkActive="active">
+            <i class="bi bi-card-list me-2"></i> Menús
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white rounded d-flex align-items-center" routerLink="usuarios" routerLinkActive="active">
+            <i class="bi bi-people-fill me-2"></i> Usuarios
+          </a>
+        </li>
+      </ul>
+      <div class="mt-auto">
+        <button class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center" (click)="logout()">
+          <i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <div class="flex-grow-1 d-flex flex-column">
+
+    <!-- Navbar superior -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+      <div class="container-fluid">
+        <button class="btn btn-outline-primary d-lg-none me-2" id="sidebarToggle">
+          <i class="bi bi-list"></i>
+        </button>
+        <span class="navbar-brand mb-0 h1">Panel de Administrador</span>
+      </div>
+    </nav>
+
+    <!-- Contenido dinámico -->
+    <main class="flex-grow-1 p-4 bg-light">
+      <div class="container-fluid">
+        <!-- Contenido principal de la sección -->
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <router-outlet></router-outlet>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white text-center py-3 shadow-sm mt-auto">
+      &copy; 2025 Mi Aplicación - Panel Admin
+    </footer>
+    
+  </div>
+</div>
+
+<!-- Opcional: script para colapsar sidebar en móvil -->
+<script>
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const sidebar = document.getElementById('sidebar');
+
+  sidebarToggle?.addEventListener('click', () => {
+    if (sidebar.style.width === '0px' || !sidebar.style.width) {
+      sidebar.style.width = '250px';
+    } else {
+      sidebar.style.width = '0px';
+    }
+  });
+</script>

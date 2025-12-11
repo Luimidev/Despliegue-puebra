@@ -1,0 +1,68 @@
+<div class="container py-4">
+  <h2 class="mb-4 text-center">
+    <i class="bi bi-person-bounding-box me-2"></i> Panel del Mozo
+  </h2>
+
+  <!-- Filtro por fecha -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <label class="form-label fw-bold me-2">Fecha:</label>
+      <input type="date" class="form-control d-inline-block w-auto" [(ngModel)]="fechaSeleccionada" (change)="filtrarPorFecha()">
+    </div>
+    <button class="btn btn-outline-secondary" (click)="filtrarPorFecha()">
+      <i class="bi bi-search"></i> Buscar
+    </button>
+  </div>
+
+  <!-- Tabla de pedidos -->
+  <div class="table-responsive">
+    <table class="table table-striped align-middle shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Cliente</th>
+          <th>Fecha</th>
+          <th>Productos</th>
+          <th>Total</th>
+          <th>Estado</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pedido of pedidos; let i = index" 
+            [ngClass]="{'table-success': pedido.estado === 'ENTREGADO'}">
+          <td>{{ i + 1 }}</td>
+          <td>{{ pedido.boleta.nombreUsuario }}{{ pedido.boleta.apellidoUsuario ? ' ' + pedido.boleta.apellidoUsuario : '' }}</td>
+          <td>{{ pedido.fecha }}</td>
+          <td>
+            <ul class="mb-0">
+              <li *ngFor="let det of pedido.detalles">
+                {{ det.nombreProducto }} x {{ det.cantidad }} ({{ det.subtotal | currency }})
+              </li>
+            </ul>
+          </td>
+          <td>{{ pedido.total | currency }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'bg-success': pedido.estado === 'ENTREGADO',
+              'bg-warning text-dark': pedido.estado === 'POR_RECOGER' || pedido.estado === 'EN_PREPARACION',
+              'bg-secondary text-light': pedido.estado === 'PAGADO'
+            }">
+              {{ pedido.estado }}
+            </span>
+          </td>
+          <td>
+            <!-- Botón para cambiar estado -->
+            <button *ngIf="pedido.estado !== 'ENTREGADO'"
+                    class="btn btn-sm btn-primary"
+                    (click)="cambiarEstadoPedido(pedido)">
+              {{ pedido.estado === 'PAGADO' ? 'Preparar' : 
+                 pedido.estado === 'EN_PREPARACION' ? 'Listo para recoger' :
+                 pedido.estado === 'POR_RECOGER' ? 'Entregar' : '' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

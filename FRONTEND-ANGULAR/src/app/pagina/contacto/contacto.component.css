@@ -1,0 +1,21 @@
+h2 {
+  font-weight: bold;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+}
+
+.card-body {
+  padding: 2rem;
+}
+
+button.btn {
+  font-weight: 500;
+}
+
+button.btn:hover {
+  transform: scale(1.02);
+  transition: all 0.2s ease;
+}

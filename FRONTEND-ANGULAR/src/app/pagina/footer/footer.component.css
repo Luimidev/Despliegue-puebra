@@ -1,0 +1,27 @@
+.footer {
+  background: linear-gradient(90deg, #002060, #b30000);
+}
+
+.footer-link {
+  color: #ffffffcc;
+  margin: 0 10px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.social-link {
+  color: #ffffffcc;
+  font-size: 1.3rem;
+  margin: 0 8px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-link:hover {
+  color: #ffffff;
+  transform: scale(1.2);
+}
